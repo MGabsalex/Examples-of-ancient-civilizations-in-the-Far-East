@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدرس الثالث: نماذج للحضارات القديمة بالشرق الأقصى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a2e;
+            --bg-secondary: #211740;
+            --bg-tertiary: #2d1b4e;
+            --bg-card: rgba(255,255,255,0.06);
+            --bg-card-hover: rgba(255,255,255,0.1);
+            --text-primary: #f0f0f0;
+            --text-secondary: #c0c0d0;
+            --text-muted: #8888aa;
+            --accent-1: #00d4ff;
+            --accent-2: #7c3aed;
+            --accent-3: #f59e0b;
+            --accent-4: #10b981;
+            --accent-5: #ef4444;
+            --accent-6: #ec4899;
+            --border-color: rgba(255,255,255,0.1);
+            --border-glow: rgba(0,212,255,0.3);
+            --shadow-color: rgba(0,0,0,0.3);
+            --card-blur: blur(12px);
+            --gradient-title: linear-gradient(135deg, #00d4ff, #7c3aed, #f59e0b, #00d4ff);
+            --progress-bg: rgba(255,255,255,0.1);
+            --correct-bg: rgba(16,185,129,0.15);
+            --correct-border: #10b981;
+            --wrong-bg: rgba(239,68,68,0.15);
+            --wrong-border: #ef4444;
+            --particle-color: rgba(255,255,255,0.3);
+            --tooltip-bg: rgba(0,0,0,0.8);
+            --notification-bg: rgba(0,0,0,0.85);
+            --table-header-bg: rgba(124,58,237,0.3);
+            --table-row-bg: rgba(255,255,255,0.03);
+            --table-row-alt: rgba(255,255,255,0.06);
+            --info-card-bg: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(124,58,237,0.1));
+            --stat-card-bg: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(239,68,68,0.1));
+            --def-card-bg: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(236,72,153,0.1));
+            --scroll-bg: rgba(124,58,237,0.5);
+        }
+
+        body.light-mode {
+            --bg-primary: #f4f8ff;
+            --bg-secondary: #e9f1ff;
+            --bg-tertiary: #ffffff;
+            --bg-card: rgba(255,255,255,0.95);
+            --bg-card-hover: rgba(255,255,255,1);
+            --text-primary: #1a1a2e;
+            --text-secondary: #444466;
+            --text-muted: #666688;
+            --accent-1: #0077b6;
+            --accent-2: #6d28d9;
+            --accent-3: #d97706;
+            --accent-4: #059669;
+            --accent-5: #dc2626;
+            --accent-6: #db2777;
+            --border-color: rgba(0,0,0,0.1);
+            --border-glow: rgba(0,119,182,0.2);
+            --shadow-color: rgba(0,0,0,0.08);
+            --card-blur: blur(0px);
+            --gradient-title: linear-gradient(135deg, #0077b6, #6d28d9, #d97706, #0077b6);
+            --progress-bg: rgba(0,0,0,0.08);
+            --correct-bg: rgba(5,150,105,0.1);
+            --correct-border: #059669;
+            --wrong-bg: rgba(220,38,38,0.1);
+            --wrong-border: #dc2626;
+            --particle-color: rgba(0,0,0,0.03);
+            --tooltip-bg: rgba(0,0,0,0.75);
+            --notification-bg: rgba(0,0,0,0.8);
+            --table-header-bg: rgba(109,40,217,0.1);
+            --table-row-bg: rgba(0,0,0,0.02);
+            --table-row-alt: rgba(0,0,0,0.04);
+            --info-card-bg: linear-gradient(135deg, rgba(0,119,182,0.05), rgba(109,40,217,0.05));
+            --stat-card-bg: linear-gradient(135deg, rgba(217,119,6,0.08), rgba(220,38,38,0.05));
+            --def-card-bg: linear-gradient(135deg, rgba(109,40,217,0.08), rgba(219,39,119,0.05));
+            --scroll-bg: rgba(109,40,217,0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            transition: all 0.4s ease;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Particles */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body.light-mode #particles-canvas {
+            opacity: 0.3;
+        }
+
+        /* Progress Bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            z-index: 10001;
+            transition: width 0.3s ease;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* Score Counter */
+        #score-counter {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: var(--bg-card);
+            backdrop-filter: var(--card-blur);
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 50px;
+            z-index: 10000;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--accent-3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            transition: all 0.4s ease;
+        }
+
+        #score-counter .score-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Theme Toggle */
+        #theme-toggle {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card);
+            backdrop-filter: var(--card-blur);
+            cursor: pointer;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px var(--shadow-color);
+        }
+
+        #theme-toggle:hover {
+            transform: rotate(180deg) scale(1.1);
+            border-color: var(--accent-1);
+            box-shadow: 0 0 20px var(--border-glow);
+        }
+
+        /* Scroll To Top */
+        #scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+        }
+
+        #scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        #scroll-top.visible {
+            display: flex;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--notification-bg);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            z-index: 10002;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 20px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 30px;
+            margin-bottom: 40px;
+            background: var(--bg-card);
+            backdrop-filter: var(--card-blur);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--accent-2), transparent, var(--accent-1), transparent);
+            animation: heroRotate 15s linear infinite;
+            opacity: 0.05;
+        }
+
+        @keyframes heroRotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-2), var(--accent-6));
+            color: white;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: var(--gradient-title);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientMove 4s ease infinite;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 18px 24px;
+            background: var(--bg-card);
+            backdrop-filter: var(--card-blur);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            border-right: 4px solid var(--accent-2);
+        }
+
+        .section-icon {
+            font-size: 2rem;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
+            border-radius: 14px;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .section-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-1);
+        }
+
+        /* Content Card */
+        .content-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--card-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-glow);
+            box-shadow: 0 8px 32px var(--shadow-color);
+        }
+
+        .content-card h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent-1);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-card p, .content-card li {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 2;
+        }
+
+        .content-card ul {
+            list-style: none;
+            padding-right: 10px;
+        }
+
+        .content-card ul li::before {
+            content: '◆ ';
+            color: var(--accent-3);
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+
+        /* Definition Card */
+        .def-card {
+            background: var(--def-card-bg);
+            border: 1px solid rgba(124,58,237,0.2);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-right: 4px solid var(--accent-2);
+        }
+
+        .def-card .def-title {
+            font-weight: 800;
+            color: var(--accent-2);
+            font-size: 1rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .def-card .def-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Info Card */
+        .info-card {
+            background: var(--info-card-bg);
+            border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .info-card .info-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .info-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Stat Card */
+        .stat-card {
+            background: var(--stat-card-bg);
+            border: 1px solid rgba(245,158,11,0.2);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--accent-3);
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Important Note */
+        .important-note {
+            background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(239,68,68,0.05));
+            border: 1px solid rgba(245,158,11,0.2);
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+            border-right: 4px solid var(--accent-3);
+        }
+
+        .important-note .note-title {
+            font-weight: 800;
+            color: var(--accent-3);
+            font-size: 1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .comparison-table th {
+            background: var(--table-header-bg);
+            color: var(--text-primary);
+            padding: 14px 16px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .comparison-table td {
+            padding: 12px 16px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table tr:nth-child(even) td {
+            background: var(--table-row-alt);
+        }
+
+        .comparison-table tr:nth-child(odd) td {
+            background: var(--table-row-bg);
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--border-color);
+        }
+
+        .quiz-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent-6);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--card-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .question-card.answered {
+            pointer-events: none;
+        }
+
+        .question-card.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+
+        .question-card.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, var(--accent-2), var(--accent-6));
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-align: right;
+            width: 100%;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            border-color: var(--accent-1);
+            background: var(--bg-card-hover);
+            transform: translateX(-5px);
+        }
+
+        .option-btn .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--accent-1);
+            flex-shrink: 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .option-btn.selected-correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-border);
+        }
+
+        .option-btn.selected-correct .option-letter {
+            background: var(--correct-border);
+            color: white;
+            border-color: var(--correct-border);
+        }
+
+        .option-btn.selected-wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: var(--wrong-border);
+        }
+
+        .option-btn.selected-wrong .option-letter {
+            background: var(--wrong-border);
+            color: white;
+            border-color: var(--wrong-border);
+        }
+
+        .option-btn.show-correct {
+            border-color: var(--correct-border);
+            background: var(--correct-bg);
+        }
+
+        .option-btn.show-correct .option-letter {
+            background: var(--correct-border);
+            color: white;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: var(--correct-bg);
+            color: var(--correct-border);
+            border: 1px solid var(--correct-border);
+        }
+
+        .feedback.wrong {
+            background: var(--wrong-bg);
+            color: var(--wrong-border);
+            border: 1px solid var(--wrong-border);
+        }
+
+        /* True/False */
+        .tf-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tf-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .tf-btn:hover:not(.disabled) {
+            border-color: var(--accent-1);
+            background: var(--bg-card-hover);
+        }
+
+        .tf-btn.selected-correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-border);
+        }
+
+        .tf-btn.selected-wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: var(--wrong-border);
+        }
+
+        .tf-btn.show-correct {
+            border-color: var(--correct-border);
+            background: var(--correct-bg);
+            color: var(--correct-border);
+        }
+
+        /* Final Exam */
+        .final-exam {
+            background: var(--bg-card);
+            backdrop-filter: var(--card-blur);
+            border: 2px solid var(--accent-2);
+            border-radius: 24px;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .final-exam-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .final-exam-header h2 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient-title);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientMove 4s ease infinite;
+        }
+
+        /* Result Modal */
+        .result-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 20000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .result-overlay.show {
+            display: flex;
+        }
+
+        .result-card {
+            background: var(--bg-tertiary);
+            border: 2px solid var(--accent-2);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            position: relative;
+        }
+
+        .result-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            position: relative;
+        }
+
+        .result-circle svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .result-circle svg circle {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+        }
+
+        .result-circle .bg-circle {
+            stroke: var(--border-color);
+        }
+
+        .result-circle .progress-circle {
+            stroke: var(--accent-4);
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+
+        .result-percentage {
+            position: relative;
+            z-index: 1;
+            color: var(--text-primary);
+        }
+
+        .result-message {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .result-detail {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+        }
+
+        .result-btn {
+            padding: 12px 40px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .result-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(124,58,237,0.4);
+        }
+
+        /* Sub-section header */
+        .sub-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(124,58,237,0.08));
+            border-radius: 12px;
+            border-right: 3px solid var(--accent-1);
+        }
+
+        .sub-header h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent-1);
+        }
+
+        .sub-header .sub-icon {
+            font-size: 1.4rem;
+        }
+
+        /* Question/Answer explain cards */
+        .explain-card {
+            background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(0,212,255,0.05));
+            border: 1px solid rgba(16,185,129,0.2);
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+            border-right: 4px solid var(--accent-4);
+        }
+
+        .explain-card .explain-q {
+            font-weight: 800;
+            color: var(--accent-4);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .explain-card .explain-a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Grid for stat cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.5rem; }
+            .hero { padding: 40px 20px; }
+            .container { padding: 70px 12px 30px; }
+            .section-header h2 { font-size: 1.2rem; }
+            .comparison-table { font-size: 0.8rem; }
+            .comparison-table th, .comparison-table td { padding: 8px 10px; }
+            .tf-options { flex-direction: column; }
+            .stats-grid { grid-template-columns: 1fr; }
+            #score-counter { font-size: 0.8rem; padding: 6px 14px; }
+        }
+
+        /* Highlight */
+        .highlight {
+            color: var(--accent-1);
+            font-weight: 700;
+        }
+
+        .highlight2 {
+            color: var(--accent-3);
+            font-weight: 700;
+        }
+
+        .highlight3 {
+            color: var(--accent-4);
+            font-weight: 700;
+        }
+
+        /* Separator */
+        .separator {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
+            margin: 35px 0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Particles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Progress Bar -->
+    <div id="progress-bar"></div>
+
+    <!-- Score Counter -->
+    <div id="score-counter">
+        <span class="score-icon">⭐</span>
+        <span>النقاط: <span id="score-value">0</span></span>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" title="تبديل الوضع">🌙</button>
+
+    <!-- Scroll To Top -->
+    <button id="scroll-top">⬆</button>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Result Overlay -->
+    <div id="result-overlay" class="result-overlay">
+        <div class="result-card">
+            <div class="result-circle">
+                <svg viewBox="0 0 150 150">
+                    <circle class="bg-circle" cx="75" cy="75" r="68"></circle>
+                    <circle class="progress-circle" id="result-progress" cx="75" cy="75" r="68"></circle>
+                </svg>
+                <span class="result-percentage" id="result-percentage">0%</span>
+            </div>
+            <div class="result-message" id="result-message"></div>
+            <div class="result-detail" id="result-detail"></div>
+            <button class="result-btn" onclick="resetFinalExam()">🔄 إعادة الاختبار</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero section" id="hero">
+            <div class="hero-badge">📚 الدرس الثالث</div>
+            <h1>نماذج للحضارات القديمة بالشرق الأقصى</h1>
+            <p>الصف الثاني الإعدادي - الدراسات الاجتماعية - الترم الثاني 2025</p>
+        </div>
+
+        <!-- ============ تمهيد ============ -->
+        <div class="section" id="sec-intro">
+            <div class="section-header">
+                <div class="section-icon">🌏</div>
+                <div>
+                    <h2>تمهيد</h2>
+                    <h3>حضارات الشرق الأقصى القديم</h3>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <p>شهدت منطقة <span class="highlight">الشرق الأقصى القديم</span> (شرق وجنوب شرق قارة آسيا) قيام حضارات عريقة مثل:</p>
+                <ul>
+                    <li><span class="highlight2">الحضارة الهندية</span></li>
+                    <li><span class="highlight2">الحضارة الصينية</span></li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h4>🔗 العلاقة بين الحضارات</h4>
+                <p>أسهمت الحضارات القديمة بالشرق الأقصى ومن بينها «الحضارة الهندية والحضارة الصينية» بإنجازاتها في مجالات مختلفة.</p>
+                <p>كان لحضارات الشرق الأقصى القديم <span class="highlight">تأثير متبادل</span> بينها وبين <span class="highlight2">الحضارة المصرية القديمة</span> مما ساهم في <span class="highlight3">إثراء التراث الحضاري الإنساني المشترك</span>.</p>
+            </div>
+
+            <div class="important-note">
+                <div class="note-title">💡 لاحظ أن</div>
+                <p style="color: var(--text-secondary);">تشابهت بعض عوامل قيام حضارات الشرق الأدنى القديم والحضارات القديمة بالشرق الأقصى حيث:</p>
+                <ul style="list-style:none; padding-right:10px; color: var(--text-secondary);">
+                    <li style="margin-bottom:5px;">◆ توافر المياه العذبة من الأنهار والتربة الخصبة، مما ساعد على قيام الزراعة.</li>
+                    <li style="margin-bottom:5px;">◆ توافر الموارد.</li>
+                    <li>◆ اعتدال المناخ الذي ساعد على استقرار السكان.</li>
+                </ul>
+            </div>
+
+            <div class="explain-card">
+                <div class="explain-q">❓ بم تفسر: التأثير المتبادل بين حضارات الشرق الأقصى والحضارة المصرية القديمة؟</div>
+                <div class="explain-a">لأن ذلك ساهم في إثراء التراث الحضاري الإنساني المشترك من خلال تبادل الأفكار والمنتجات والثقافات بين هذه الحضارات.</div>
+            </div>
+
+            <!-- Quiz for تمهيد -->
+            <div class="quiz-section">
+                <div class="quiz-title">🎯 اختبر فهمك - التمهيد</div>
+
+                <div class="question-card" data-quiz="intro" data-index="0">
+                    <div class="question-text">
+                        <div class="question-number">1</div>
+                        <div>شهدت منطقة الشرق الأقصى القديم قيام حضارات عريقة، وتقع هذه المنطقة في ............</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">أ</span>شمال وغرب قارة أفريقيا</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true)"><span class="option-letter">ب</span>شرق وجنوب شرق قارة آسيا</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ج</span>غرب قارة أوروبا</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">د</span>جنوب قارة أمريكا</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="intro" data-index="1">
+                    <div class="question-text">
+                        <div class="question-number">2</div>
+                        <div>لحضارات الشرق الأقصى القديم تأثير متبادل مع الحضارة المصرية القديمة نتج عنه ............</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">أ</span>هيمنة حضارة واحدة</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ب</span>انقطاع العلاقات الثقافية</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true)"><span class="option-letter">ج</span>إثراء التراث الحضاري الإنساني المشترك</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">د</span>تراجع التبادل التجاري</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="intro" data-index="2">
+                    <div class="question-text">
+                        <div class="question-number">3</div>
+                        <div>تشابهت عوامل قيام حضارات الشرق الأدنى والشرق الأقصى في توافر ............</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">أ</span>الثلوج الدائمة</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true)"><span class="option-letter">ب</span>التربة الخصبة والمياه العذبة</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ج</span>البراكين النشطة</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">د</span>الصحاري الشاسعة</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="intro" data-index="3">
+                    <div class="question-text">
+                        <div class="question-number">4</div>
+                        <div>صح أم خطأ: اعتدال المناخ ساعد على استقرار السكان في مناطق الشرق الأقصى القديم.</div>
+                    </div>
+                    <div class="tf-options">
+                        <button class="tf-btn" onclick="checkTF(this, true)">✅ صح</button>
+                        <button class="tf-btn" onclick="checkTF(this, false)">❌ خطأ</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="intro" data-index="4">
+                    <div class="question-text">
+                        <div class="question-number">5</div>
+                        <div>صح أم خطأ: لم يكن هناك أي تأثير متبادل بين حضارات الشرق الأقصى والحضارة المصرية القديمة.</div>
+                    </div>
+                    <div class="tf-options">
+                        <button class="tf-btn" onclick="checkTF(this, false)">✅ صح</button>
+                        <button class="tf-btn" onclick="checkTF(this, true)">❌ خطأ</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="separator"></div>
+
+        <!-- ============ أولاً: الحضارة الهندية القديمة ============ -->
+        <div class="section" id="sec-india">
+            <div class="section-header">
+                <div class="section-icon">🏛️</div>
+                <div>
+                    <h2>أولاً: الحضارة الهندية القديمة</h2>
+                </div>
+            </div>
+
+            <!-- 1. نشأتها -->
+            <div class="sub-header">
+                <span class="sub-icon">🌱</span>
+                <h3>1. نشأة الحضارة الهندية</h3>
+            </div>
+
+            <div class="content-card">
+                <p>نشأت الحضارة الهندية على طول <span class="highlight">وادي نهر السند</span> في <span class="highlight2">شمال غرب الهند وباكستان الحاليتين</span>.</p>
+                <p>بدأت الهند كقرى زراعية صغيرة، ثم اتحدت معًا لتشكل <span class="highlight3">مدن كبرى</span> ضمت عددًا كبيرًا من السكان.</p>
+            </div>
+
+            <div class="def-card">
+                <div class="def-title">📖 المقصود بوادي نهر السند</div>
+                <div class="def-text">هو الوادي الذي نشأت على طوله الحضارة الهندية القديمة، ويقع في شمال غرب الهند وباكستان الحاليتين، وكان مصدرًا رئيسيًا للمياه والتربة الخصبة.</div>
+            </div>
+
+            <!-- 2. ملامح الحضارة الهندية القديمة -->
+            <div class="sub-header">
+                <span class="sub-icon">📋</span>
+                <h3>2. ملامح الحضارة الهندية القديمة</h3>
+            </div>
+
+            <!-- الحياة الاجتماعية -->
+            <div class="content-card">
+                <h4>👥 ① الحياة الاجتماعية</h4>
+                <p>تميز المجتمع الهندي القديم <span class="highlight">بتعدد طبقاته</span> مثل باقي حضارات العالم.</p>
+                <p>قُسمت الطبقات بناءً على <span class="highlight2">المهنة أو الوراثة</span> إلى <span class="highlight3">أربع طبقات</span>:</p>
+                <ul>
+                    <li><strong>أعلاها:</strong> الكهنة والعلماء</li>
+                    <li><strong>أدناها:</strong> الخدم والعمال</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">👩</div>
+                <div>
+                    <p><strong style="color:var(--accent-1)">مكانة المرأة:</strong> تمتعت المرأة في بدايات الحضارة الهندية ببعض الحقوق، حيث:</p>
+                    <p>✅ شاركت في الطقوس الدينية.</p>
+                    <p>✅ سجلت مساهمتها في الحوارات الفلسفية.</p>
+                    <p>⚠️ <strong>ولكن...</strong> تراجعت مكانة المرأة في الفترات اللاحقة.</p>
+                </div>
+            </div>
+
+            <!-- الحياة الدينية -->
+            <div class="content-card">
+                <h4>🛕 ② الحياة الدينية</h4>
+                <p>قدّس الهنود <span class="highlight">معبودات متعددة</span> مستوحاة من الظواهر الطبيعية، وقدّسوا <span class="highlight2">نهر السند وروافده</span>.</p>
+                <p>اعتقد الهنود القدماء في <span class="highlight3">وجود حياة أخرى بعد الموت</span>.</p>
+                <p>تُعد الهند مهدًا لكثير من <span class="highlight">العبادات الوضعية</span> التي أثرت بشكل كبير على الحياة الاجتماعية الفكرية للسكان مثل:</p>
+                <ul>
+                    <li><span class="highlight2">الهندوسية</span></li>
+                    <li><span class="highlight2">البوذية</span></li>
+                </ul>
+            </div>
+
+            <div class="def-card">
+                <div class="def-title">📖 المقصود بالعبادات الوضعية</div>
+                <div class="def-text">هي الديانات التي وضعها البشر بأنفسهم وليست ديانات سماوية مُنزلة من عند الله، مثل الهندوسية والبوذية.</div>
+            </div>
+
+            <!-- الحياة الاقتصادية -->
+            <div class="content-card">
+                <h4>💰 ③ الحياة الاقتصادية</h4>
+            </div>
+
+            <div class="content-card">
+                <h4>🌾 أ. الزراعة</h4>
+                <p>كانت <span class="highlight">الزراعة</span> الحرفة الرئيسية في الهند قديمًا.</p>
+                <p>من أهم المحاصيل الزراعية:</p>
+                <ul>
+                    <li><span class="highlight2">القمح</span></li>
+                    <li><span class="highlight2">الشعير</span></li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h4>🔨 ب. الصناعة</h4>
+                <p>برع الهنود في العديد من الصناعات:</p>
+                <ul>
+                    <li>استخدام المعادن في صنع: <span class="highlight2">الأدوات - الحلي - الأسلحة</span></li>
+                    <li><span class="highlight">صناعة الخزف</span></li>
+                    <li><span class="highlight">صناعة المنسوجات القطنية</span></li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h4>🚢 ج. التجارة</h4>
+                <p>استخدم الهنود في تجارتهم:</p>
+                <ul>
+                    <li><span class="highlight">الأوزان الحجرية المكعبة:</span> لتحديد أوزان السلع</li>
+                    <li><span class="highlight">الأختام:</span> للدلالة على منشأ السلع المعدة للتجارة</li>
+                </ul>
+                <p>نشطت التجارة قديمًا بين الهند وعديد من المناطق مثل:</p>
+                <ul>
+                    <li>بلاد العراق القديم</li>
+                    <li>بلاد فارس</li>
+                    <li>حضارات بلاد اليمن القديم</li>
+                </ul>
+            </div>
+
+            <div class="explain-card">
+                <div class="explain-q">❓ بم تفسر: استخدام بلاد الهند قديمًا الأختام في مجال التجارة؟</div>
+                <div class="explain-a">للدلالة على منشأ السلع المعدة للتجارة، أي لمعرفة مصدر البضائع وأصلها.</div>
+            </div>
+
+            <!-- العمارة والفنون -->
+            <div class="content-card">
+                <h4>🏗️ ④ العمارة والفنون</h4>
+                <p>اهتم الهنود القدماء <span class="highlight">بتخطيط المدن والطرق</span>، حيث خصصوا:</p>
+                <ul>
+                    <li>مناطق محددة للسكن</li>
+                    <li>أماكن للأسواق التجارية لممارسة الأنشطة الاقتصادية</li>
+                    <li>مناطق لإقامة الشعائر الدينية</li>
+                </ul>
+                <p>برع الهنود القدماء في <span class="highlight2">النحت</span>، حيث نحتوا على الكهوف مثل كهوف <span class="highlight3">«أجانتا»</span>.</p>
+            </div>
+
+            <!-- الحياة العلمية -->
+            <div class="content-card">
+                <h4>🔬 ⑤ الحياة العلمية</h4>
+                <p>تُعد الهند <span class="highlight">أحد مراكز العلم والثقافة</span> في العصور القديمة، حيث برع العلماء الهنود في كثير من العلوم مثل:</p>
+                <ul>
+                    <li><span class="highlight2">علم الفلك:</span> ساهموا في دراسة حركة الأرض والكواكب</li>
+                    <li><span class="highlight2">علم الطب:</span>
+                        <ul style="padding-right:20px;">
+                            <li>أجروا عمليات جراحية دقيقة</li>
+                            <li>استخدموا الأعشاب والمواد الطبيعية في العلاج</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="explain-card">
+                <div class="explain-q">❓ بم تفسر: أهمية علم الفلك عند بلاد الهند قديمًا؟</div>
+                <div class="explain-a">لأن العلماء الهنود ساهموا في دراسة حركة الأرض والكواكب، مما أثرى المعرفة العلمية في ذلك الوقت.</div>
+            </div>
+
+            <div class="explain-card">
+                <div class="explain-q">❓ ما النتائج المترتبة على: التفوق الطبي في بلاد الهند قديمًا؟</div>
+                <div class="explain-a">تمكن الهنود من إجراء عمليات جراحية دقيقة واستخدام الأعشاب والمواد الطبيعية في العلاج.</div>
+            </div>
+
+            <!-- جدول مقارنة ملامح الحضارة الهندية -->
+            <div class="content-card">
+                <h4>📊 ملخص ملامح الحضارة الهندية القديمة</h4>
+                <table class="comparison-table">
+                    <tr>
+                        <th>المجال</th>
+                        <th>أبرز الملامح</th>
+                    </tr>
+                    <tr>
+                        <td>الحياة الاجتماعية</td>
+                        <td>مجتمع طبقي (4 طبقات) - أعلاها الكهنة والعلماء</td>
+                    </tr>
+                    <tr>
+                        <td>الحياة الدينية</td>
+                        <td>تعدد المعبودات - تقديس نهر السند - الهندوسية والبوذية</td>
+                    </tr>
+                    <tr>
+                        <td>الزراعة</td>
+                        <td>الحرفة الرئيسية - القمح والشعير</td>
+                    </tr>
+                    <tr>
+                        <td>الصناعة</td>
+                        <td>المعادن - الخزف - المنسوجات القطنية</td>
+                    </tr>
+                    <tr>
+                        <td>التجارة</td>
+                        <td>الأوزان الحجرية - الأختام - تجارة مع العراق وفارس واليمن</td>
+                    </tr>
+                    <tr>
+                        <td>العمارة والفنون</td>
+                        <td>تخطيط المدن - النحت على كهوف أجانتا</td>
+                    </tr>
+                    <tr>
+                        <td>الحياة العلمية</td>
+                        <td>علم الفلك - الطب (جراحة - أعشاب)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Quiz - الحضارة الهندية -->
+            <div class="quiz-section">
+                <div class="quiz-title">🎯 اختبر فهمك - الحضارة الهندية القديمة</div>
+
+                <div class="question-card" data-quiz="india" data-index="0">
+                    <div class="question-text">
+                        <div class="question-number">1</div>
+                        <div>نشأت الحضارة الهندية على طول وادي نهر ............</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">أ</span>النيل</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true)"><span class="option-letter">ب</span>السند</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ج</span>هوانج هو</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">د</span>دجلة</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="india" data-index="1">
+                    <div class="question-text">
+                        <div class="question-number">2</div>
+                        <div>أعلى طبقات المجتمع الهندي القديم كانت طبقة ............</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">أ</span>الخدم والعمال</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ب</span>التجار والحرفيين</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true)"><span class="option-letter">ج</span>الكهنة والعلماء</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">د</span>المحاربين</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="india" data-index="2">
+                    <div class="question-text">
+                        <div class="question-number">3</div>
+                        <div>استُخدمت الأختام في التجارة الهندية للدلالة على ............</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">أ</span>تاريخ الشحن</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ب</span>قيمة العملة</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ج</span>الضرائب المدفوعة</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true)"><span class="option-letter">د</span>منشأ السلع المعدة للتجارة</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="india" data-index="3">
+                    <div class="question-text">
+                        <div class="question-number">4</div>
+                        <div>صح أم خطأ: تُعد الهند مهدًا للديانات الوضعية مثل الهندوسية والبوذية.</div>
+                    </div>
+                    <div class="tf-options">
+                        <button class="tf-btn" onclick="checkTF(this, true)">✅ صح</button>
+                        <button class="tf-btn" onclick="checkTF(this, false)">❌ خطأ</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="india" data-index="4">
+                    <div class="question-text">
+                        <div class="question-number">5</div>
+                        <div>من إنجازات الطب الهندي القديم ............</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">أ</span>زراعة الأعضاء الحديثة</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ب</span>استخدام التخدير الغازي الصناعي</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true)"><span class="option-letter">ج</span>إجراء عمليات جراحية دقيقة</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">د</span>اكتشاف المضادات الحيوية الصناعية</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="separator"></div>
+
+        <!-- ============ ثانياً: الحضارة الصينية القديمة ============ -->
+        <div class="section" id="sec-china">
+            <div class="section-header">
+                <div class="section-icon">🏯</div>
+                <div>
+                    <h2>ثانيًا: الحضارة الصينية القديمة</h2>
+                </div>
+            </div>
+
+            <!-- 1. نشأتها -->
+            <div class="sub-header">
+                <span class="sub-icon">🌱</span>
+                <h3>1. نشأة الحضارة الصينية</h3>
+            </div>
+
+            <div class="content-card">
+                <p>نشأت حضارة الصين القديمة في وادي <span class="highlight">نهر هوانج هو</span> وتُعد من <span class="highlight2">أقدم الحضارات</span> التي عرفها الإنسان.</p>
+                <p>كان يحكم الصين في معظم تاريخها أسر قوية تُدعى <span class="highlight3">«السلالات الحاكمة»</span>.</p>
+                <p>استطاعت أسرة <span class="highlight">«تشين»</span> أن توحّد الدويلات المتنازعة على الحكم تحت سلطة مركزية واحدة ثم أسست <span class="highlight2">الدولة الصينية</span>.</p>
+            </div>
+
+            <div class="def-card">
+                <div class="def-title">📖 المقصود بالسلالات الحاكمة</div>
+                <div class="def-text">هي الأسر القوية التي كانت تحكم الصين في معظم تاريخها وتتوارث الحكم بين أفرادها.</div>
+            </div>
+
+            <div class="explain-card">
+                <div class="explain-q">❓ بم تفسر: يُطلق على أسرة تشين بأنها «الأسرة الصينية المؤسسة»؟</div>
+                <div class="explain-a">لأنها استطاعت أن توحّد الدويلات المتنازعة على الحكم تحت سلطة مركزية واحدة وأسست الدولة الصينية.</div>
+            </div>
+
+            <!-- 2. ملامح الحضارة الصينية -->
+            <div class="sub-header">
+                <span class="sub-icon">📋</span>
+                <h3>2. ملامح الحضارة الصينية القديمة</h3>
+            </div>
+
+            <!-- الحياة الاجتماعية -->
+            <div class="content-card">
+                <h4>👥 ① الحياة الاجتماعية</h4>
+                <p>كانت <span class="highlight">الأسرة</span> هي وحدة بناء المجتمع الأساسية، حيث اهتم المجتمع الصيني بتربية الأطفال على عدة قيم منها:</p>
+                <ul>
+                    <li>الطاعة والولاء للأسرة والمجتمع</li>
+                    <li>احترام الكبار</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">👩</div>
+                <div>
+                    <p><strong style="color:var(--accent-1)">المرأة في المجتمع الصيني قديمًا:</strong></p>
+                    <p>◆ اقتصر دور المرأة على <span class="highlight2">تربية الأطفال وإدارة شؤون المنزل</span>.</p>
+                    <p>◆ <span class="highlight">لم يكن لها الحق</span> في الميراث أو تولي المناصب الحكومية.</p>
+                </div>
+            </div>
+
+            <!-- الحياة الدينية -->
+            <div class="content-card">
+                <h4>🛕 ② الحياة الدينية</h4>
+                <p>تنوعت المعتقدات الدينية لدى الصينيين القدماء وكان من أشهرها <span class="highlight">البوذية</span> التي دخلت إلى الصين عن طريق <span class="highlight2">الهند</span>.</p>
+            </div>
+
+            <!-- الحياة الاقتصادية -->
+            <div class="content-card">
+                <h4>💰 ③ الحياة الاقتصادية</h4>
+            </div>
+
+            <div class="content-card">
+                <h4>🌾 أ. الزراعة</h4>
+                <p>كانت <span class="highlight">أساس الاقتصاد</span> الصيني القديم.</p>
+                <p>اهتم الصينيون القدماء بالزراعة، حيث قاموا بـ:</p>
+                <ul>
+                    <li>استصلاح الأراضي</li>
+                    <li>شق الترع والقنوات لتنظيم الري</li>
+                </ul>
+                <p>من أشهر المحاصيل الزراعية:</p>
+                <ul>
+                    <li><span class="highlight2">القمح</span></li>
+                    <li><span class="highlight2">الأرز</span></li>
+                </ul>
+                <p>اهتم الصينيون القدماء بتربية <span class="highlight3">دودة القز</span> لاستخراج خيوط الحرير التي اشتهرت بها الصين في العالم القديم.</p>
+            </div>
+
+            <div class="explain-card">
+                <div class="explain-q">❓ بم تفسر: اهتمام الصينيين القدماء بتربية دودة القز؟</div>
+                <div class="explain-a">لاستخراج خيوط الحرير التي اشتهرت بها الصين في العالم القديم.</div>
+            </div>
+
+            <div class="content-card">
+                <h4>🔨 ب. الصناعة</h4>
+                <p>برع الصينيون القدماء في العديد من الصناعات، حيث برعوا في صناعة:</p>
+                <ul>
+                    <li><span class="highlight2">الخزف</span></li>
+                    <li><span class="highlight2">الملابس من الحرير</span></li>
+                    <li><span class="highlight2">الأدوات المختلفة من البرونز</span></li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h4>🚢 ج. التجارة</h4>
+                <p>ازدهرت التجارة عند الصينيين قديمًا بسبب:</p>
+                <ul>
+                    <li><span class="highlight">ظهور العملات المعدنية</span></li>
+                    <li><span class="highlight">طريق الحرير</span> الذي يربط الصين ببلاد وسط آسيا وأوروبا والذي ساعد في تنشيط حركة التجارة وتبادل المنتجات والأفكار بين الصين ودول العالم</li>
+                </ul>
+            </div>
+
+            <div class="explain-card">
+                <div class="explain-q">❓ بم تفسر: أهمية طريق الحرير بالنسبة لبلاد الصين قديمًا؟</div>
+                <div class="explain-a">لأنه كان يربط الصين ببلاد وسط آسيا وأوروبا مما ساعد في تنشيط حركة التجارة وتبادل المنتجات والأفكار بين الصين ودول العالم.</div>
+            </div>
+
+            <div class="explain-card">
+                <div class="explain-q">❓ ما النتائج المترتبة على: ظهور العملات المعدنية في بلاد الصين القديم؟</div>
+                <div class="explain-a">ازدهار التجارة عند الصينيين قديمًا وتنشيط حركة التبادل التجاري.</div>
+            </div>
+
+            <div class="def-card">
+                <div class="def-title">📖 المقصود بطريق الحرير</div>
+                <div class="def-text">هو طريق تجاري قديم كان يربط الصين ببلاد وسط آسيا وأوروبا، وسُمي بهذا الاسم نسبة إلى الحرير الذي كان أهم السلع المتبادلة عبره، وقد ساعد في تنشيط التجارة وتبادل الأفكار والمنتجات.</div>
+            </div>
+
+            <!-- العمارة والفنون -->
+            <div class="content-card">
+                <h4>🏗️ ④ العمارة والفنون</h4>
+                <p>اهتم الصينيون القدماء <span class="highlight">بتخطيط المدن بشكل دقيق</span>.</p>
+                <p>كانت المدن محاطة <span class="highlight2">بأسوار كبيرة</span> لحمايتها من الهجمات.</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-value">🏰 سور الصين العظيم</div>
+                <div class="stat-label">من أعظم الإنجازات المعمارية في الحضارة الصينية</div>
+            </div>
+
+            <div class="content-card">
+                <h4>🧱 سور الصين العظيم</h4>
+                <ul>
+                    <li>من <span class="highlight">أعظم الإنجازات المعمارية</span> في الحضارة الصينية</li>
+                    <li>من ضمن المواقع المسجلة على <span class="highlight2">قائمة اليونسكو للتراث العالمي</span></li>
+                    <li>شُيّد <span class="highlight3">لحماية الحدود الشمالية للصين من الأعداء</span></li>
+                </ul>
+            </div>
+
+            <div class="explain-card">
+                <div class="explain-q">❓ بم تفسر: كانت المدن في بلاد الصين القديم محاطة بأسوار كبيرة؟</div>
+                <div class="explain-a">لحمايتها من الهجمات.</div>
+            </div>
+
+            <div class="explain-card">
+                <div class="explain-q">❓ ما النتائج المترتبة على: إحاطة المدن في بلاد الصين القديم بالأسوار الكبيرة؟</div>
+                <div class="explain-a">حماية المدن من الهجمات الخارجية وتوفير الأمن والاستقرار للسكان.</div>
+            </div>
+
+            <div class="content-card">
+                <h4>🎨 الفنون</h4>
+                <p>برع الصينيون في كل ألوان الفنون، حيث برعوا في:</p>
+                <ul>
+                    <li><span class="highlight2">الرسم</span></li>
+                    <li><span class="highlight2">النحت</span></li>
+                    <li><span class="highlight2">الموسيقى</span></li>
+                    <li><span class="highlight2">الشعر</span></li>
+                    <li><span class="highlight2">الفنون القتالية</span> مثل: الكونغ فو</li>
+                </ul>
+            </div>
+
+            <!-- الحياة الفكرية والعلمية -->
+            <div class="content-card">
+                <h4>🔬 ⑤ الحياة الفكرية والعلمية</h4>
+                <p>تقدم الصينيون القدماء في العديد من المجالات الفكرية والعلمية، حيث تقدموا في:</p>
+                <ul>
+                    <li><span class="highlight2">الفلسفة:</span> وضعوا قواعد أخلاقية عملية منظمة للسلوك الإنساني</li>
+                    <li><span class="highlight2">الرياضيات:</span> استخدموا جدول الضرب</li>
+                    <li><span class="highlight2">الطب:</span> ابتكروا طرق علاج متنوعة مثل:
+                        <ul style="padding-right:20px;">
+                            <li>الوخز بالإبر</li>
+                            <li>العلاج بالأعشاب الطبية</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="important-note">
+                <div class="note-title">⭐ اختراعات سبق بها الصينيون العالم</div>
+                <p style="color: var(--text-secondary);">سبق الصينيون حضارات العالم القديم في اختراع عديد من الابتكارات المهمة، مثل:</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">📄</div>
+                        <div class="stat-label">الورق (اخترعه العالم تساي لون)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">🖨️</div>
+                        <div class="stat-label">فن الطباعة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">🧭</div>
+                        <div class="stat-label">البوصلة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">💥</div>
+                        <div class="stat-label">البارود</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول مقارنة ملامح الحضارة الصينية -->
+            <div class="content-card">
+                <h4>📊 ملخص ملامح الحضارة الصينية القديمة</h4>
+                <table class="comparison-table">
+                    <tr>
+                        <th>المجال</th>
+                        <th>أبرز الملامح</th>
+                    </tr>
+                    <tr>
+                        <td>الحياة الاجتماعية</td>
+                        <td>الأسرة وحدة المجتمع - تربية الأطفال على الطاعة واحترام الكبار</td>
+                    </tr>
+                    <tr>
+                        <td>الحياة الدينية</td>
+                        <td>تنوع المعتقدات - البوذية عن طريق الهند</td>
+                    </tr>
+                    <tr>
+                        <td>الزراعة</td>
+                        <td>أساس الاقتصاد - القمح والأرز - تربية دودة القز</td>
+                    </tr>
+                    <tr>
+                        <td>الصناعة</td>
+                        <td>الخزف - الحرير - البرونز</td>
+                    </tr>
+                    <tr>
+                        <td>التجارة</td>
+                        <td>العملات المعدنية - طريق الحرير</td>
+                    </tr>
+                    <tr>
+                        <td>العمارة والفنون</td>
+                        <td>تخطيط المدن - سور الصين العظيم - الرسم والنحت والكونغ فو</td>
+                    </tr>
+                    <tr>
+                        <td>الحياة العلمية</td>
+                        <td>الفلسفة - الرياضيات - الطب - اختراع الورق والبوصلة والبارود والطباعة</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- جدول مقارنة بين الهند والصين -->
+            <div class="content-card">
+                <h4>📊 مقارنة بين الحضارة الهندية والحضارة الصينية</h4>
+                <table class="comparison-table">
+                    <tr>
+                        <th>وجه المقارنة</th>
+                        <th>الحضارة الهندية 🇮🇳</th>
+                        <th>الحضارة الصينية 🇨🇳</th>
+                    </tr>
+                    <tr>
+                        <td>النشأة</td>
+                        <td>وادي نهر السند</td>
+                        <td>وادي نهر هوانج هو</td>
+                    </tr>
+                    <tr>
+                        <td>الحكم</td>
+                        <td>—</td>
+                        <td>السلالات الحاكمة - أسرة تشين</td>
+                    </tr>
+                    <tr>
+                        <td>المجتمع</td>
+                        <td>طبقي (4 طبقات)</td>
+                        <td>الأسرة وحدة البناء</td>
+                    </tr>
+                    <tr>
+                        <td>المرأة</td>
+                        <td>حقوق في البداية ثم تراجعت</td>
+                        <td>دور محدود (لا ميراث ولا مناصب)</td>
+                    </tr>
+                    <tr>
+                        <td>الدين</td>
+                        <td>الهندوسية والبوذية (مهد)</td>
+                        <td>البوذية (من الهند)</td>
+                    </tr>
+                    <tr>
+                        <td>المحاصيل</td>
+                        <td>القمح والشعير</td>
+                        <td>القمح والأرز</td>
+                    </tr>
+                    <tr>
+                        <td>أشهر الصناعات</td>
+                        <td>المنسوجات القطنية - الخزف</td>
+                        <td>الحرير - الخزف - البرونز</td>
+                    </tr>
+                    <tr>
+                        <td>التجارة</td>
+                        <td>الأختام والأوزان الحجرية</td>
+                        <td>العملات المعدنية - طريق الحرير</td>
+                    </tr>
+                    <tr>
+                        <td>الطب</td>
+                        <td>جراحة دقيقة - أعشاب</td>
+                        <td>الوخز بالإبر - أعشاب</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Quiz - الحضارة الصينية -->
+            <div class="quiz-section">
+                <div class="quiz-title">🎯 اختبر فهمك - الحضارة الصينية القديمة</div>
+
+                <div class="question-card" data-quiz="china" data-index="0">
+                    <div class="question-text">
+                        <div class="question-number">1</div>
+                        <div>نشأت الحضارة الصينية القديمة في وادي نهر ............</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">أ</span>السند</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true)"><span class="option-letter">ب</span>هوانج هو</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ج</span>الفرات</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">د</span>النيل</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="china" data-index="1">
+                    <div class="question-text">
+                        <div class="question-number">2</div>
+                        <div>الأسرة التي استطاعت توحيد السلطة المركزية في بلاد الصين القديم هي أسرة ............</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">أ</span>أسرة هان</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true)"><span class="option-letter">ب</span>أسرة تشين</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ج</span>أسرة مينج</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">د</span>أسرة سونج</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="china" data-index="2">
+                    <div class="question-text">
+                        <div class="question-number">3</div>
+                        <div>اهتم الصينيون بتربية دودة القز بهدف ............</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">أ</span>إنتاج الورق</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true)"><span class="option-letter">ب</span>استخراج خيوط الحرير</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ج</span>إنتاج الأصباغ</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">د</span>صناعة الأسلحة</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="china" data-index="3">
+                    <div class="question-text">
+                        <div class="question-number">4</div>
+                        <div>صح أم خطأ: اخترع العالم «تساي لون» في الصين القديمة الورق.</div>
+                    </div>
+                    <div class="tf-options">
+                        <button class="tf-btn" onclick="checkTF(this, true)">✅ صح</button>
+                        <button class="tf-btn" onclick="checkTF(this, false)">❌ خطأ</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-card" data-quiz="china" data-index="4">
+                    <div class="question-text">
+                        <div class="question-number">5</div>
+                        <div>أي من الطرق التجارية ساهم في ربط الصين ببلاد وسط آسيا وأوروبا؟</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">أ</span>طريق البخور</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true)"><span class="option-letter">ب</span>طريق الحرير</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">ج</span>طريق القوافل النيلية</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false)"><span class="option-letter">د</span>الطريق الملكي الفارسي</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="separator"></div>
+
+        <!-- ============ الاختبار النهائي الشامل ============ -->
+        <div class="section final-exam" id="sec-final">
+            <div class="final-exam-header">
+                <h2>📝 الاختبار النهائي الشامل</h2>
+                <p style="color: var(--text-secondary); margin-top:8px;">10 أسئلة تغطي جميع أجزاء الدرس</p>
+            </div>
+
+            <div class="question-card" data-quiz="final" data-index="0">
+                <div class="question-text">
+                    <div class="question-number">1</div>
+                    <div>تميز المجتمع الهندي القديم بتعدد طبقاته وكان التقسيم يعتمد على ............</div>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">أ</span>القدرة العسكرية أو السياسية</button>
+                    <button class="option-btn" onclick="checkFinal(this, true)"><span class="option-letter">ب</span>المهنة أو الوراثة</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ج</span>مكان السكن أو المهنة</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">د</span>لون البشرة أو طول القامة</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question-card" data-quiz="final" data-index="1">
+                <div class="question-text">
+                    <div class="question-number">2</div>
+                    <div>يُعد نهر السند وروافده لدى الهنود القدماء ............</div>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">أ</span>طريقًا بريًا</button>
+                    <button class="option-btn" onclick="checkFinal(this, true)"><span class="option-letter">ب</span>مكانًا مقدسًا</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ج</span>موردًا معدنيًا</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">د</span>حدودًا سياسية فقط</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question-card" data-quiz="final" data-index="2">
+                <div class="question-text">
+                    <div class="question-number">3</div>
+                    <div>تُعد الهند أحد مراكز العلم والثقافة في العصور القديمة حيث برع علماؤها في علم ............</div>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">أ</span>المحركات البخارية</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ب</span>الكيمياء النووية</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ج</span>الفيزياء</button>
+                    <button class="option-btn" onclick="checkFinal(this, true)"><span class="option-letter">د</span>الفلك</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question-card" data-quiz="final" data-index="3">
+                <div class="question-text">
+                    <div class="question-number">4</div>
+                    <div>في بدايات الحضارة الهندية تمتعت المرأة ببعض الحقوق مثل مشاركتها في ............</div>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">أ</span>تعيين الحكام</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ب</span>جباية الضرائب</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ج</span>قيادة الجيوش</button>
+                    <button class="option-btn" onclick="checkFinal(this, true)"><span class="option-letter">د</span>الطقوس الدينية</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question-card" data-quiz="final" data-index="4">
+                <div class="question-text">
+                    <div class="question-number">5</div>
+                    <div>صح أم خطأ: كان يحكم الصين في معظم تاريخها أسر قوية تُعرف بالسلالات الحاكمة.</div>
+                </div>
+                <div class="tf-options">
+                    <button class="tf-btn" onclick="checkFinalTF(this, true)">✅ صح</button>
+                    <button class="tf-btn" onclick="checkFinalTF(this, false)">❌ خطأ</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question-card" data-quiz="final" data-index="5">
+                <div class="question-text">
+                    <div class="question-number">6</div>
+                    <div>كان من أسباب ازدهار التجارة في الصين القديمة ............</div>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkFinal(this, true)"><span class="option-letter">أ</span>ظهور العملات المعدنية</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ب</span>بناء القلاع الحصينة</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ج</span>انتشار الزراعة</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">د</span>خفض الضرائب</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question-card" data-quiz="final" data-index="6">
+                <div class="question-text">
+                    <div class="question-number">7</div>
+                    <div>تقدم الصينيون القدماء في الطب واخترعوا طرق علاج مثل ............</div>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkFinal(this, true)"><span class="option-letter">أ</span>الوخز بالإبر</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ب</span>التنويم المغناطيسي</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ج</span>زراعة الأعضاء</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">د</span>الجراحة بالليزر</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question-card" data-quiz="final" data-index="7">
+                <div class="question-text">
+                    <div class="question-number">8</div>
+                    <div>صح أم خطأ: اقتصر دور المرأة في المجتمع الصيني القديم على الشؤون المنزلية ولم يكن لها حق الميراث.</div>
+                </div>
+                <div class="tf-options">
+                    <button class="tf-btn" onclick="checkFinalTF(this, true)">✅ صح</button>
+                    <button class="tf-btn" onclick="checkFinalTF(this, false)">❌ خطأ</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question-card" data-quiz="final" data-index="8">
+                <div class="question-text">
+                    <div class="question-number">9</div>
+                    <div>أي من الابتكارات التالية لم يكن من اختراعات الحضارة الصينية القديمة؟</div>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">أ</span>البوصلة</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ب</span>الطباعة</button>
+                    <button class="option-btn" onclick="checkFinal(this, true)"><span class="option-letter">ج</span>الميكروسكوب</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">د</span>البارود</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question-card" data-quiz="final" data-index="9">
+                <div class="question-text">
+                    <div class="question-number">10</div>
+                    <div>شُيد سور الصين العظيم لحماية الحدود ............ للصين من الأعداء.</div>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">أ</span>الجنوبية</button>
+                    <button class="option-btn" onclick="checkFinal(this, true)"><span class="option-letter">ب</span>الشمالية</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">ج</span>الشرقية</button>
+                    <button class="option-btn" onclick="checkFinal(this, false)"><span class="option-letter">د</span>الغربية</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div style="text-align:center; margin-top:30px;">
+                <button class="result-btn" id="show-result-btn" onclick="showFinalResult()" style="display:none;">📊 عرض النتيجة</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align:center; padding: 40px 0 20px; color: var(--text-muted); font-size:0.85rem;">
+            <p>📚 الدرس الثالث: نماذج للحضارات القديمة بالشرق الأقصى</p>
+            <p>الصف الثاني الإعدادي - الدراسات الاجتماعية 2025</p>
+        </div>
+    </div>
+
+    <script>
+        // ========== Variables ==========
+        let score = 0;
+        let totalSectionQuestions = 0;
+        let finalScore = 0;
+        let finalTotal = 10;
+        let finalAnswered = 0;
+
+        // ========== Theme Toggle ==========
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        function setTheme(mode) {
+            if (mode === 'light') {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                themeToggle.textContent = '☀️';
+                themeToggle.title = 'التبديل إلى الوضع الليلي';
+                showNotification('☀️ تم تفعيل الوضع النهاري');
+            } else {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                themeToggle.textContent = '🌙';
+                themeToggle.title = 'التبديل إلى الوضع النهاري';
+                showNotification('🌙 تم تفعيل الوضع الليلي');
+            }
+            localStorage.setItem('theme', mode);
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            body.classList.remove('dark-mode');
+            if (savedTheme === 'light') {
+                body.classList.add('light-mode');
+                themeToggle.textContent = '☀️';
+            } else {
+                body.classList.add('dark-mode');
+                themeToggle.textContent = '🌙';
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                setTheme('dark');
+            } else {
+                setTheme('light');
+            }
+        });
+
+        // ========== Notification ==========
+        function showNotification(text) {
+            const notif = document.getElementById('notification');
+            notif.textContent = text;
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 2500);
+        }
+
+        // ========== Progress Bar ==========
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+
+            // Scroll to top button
+            const scrollBtn = document.getElementById('scroll-top');
+            if (scrollTop > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+
+        document.getElementById('scroll-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ========== Fade In Sections ==========
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(sec => observer.observe(sec));
+
+        // ========== Score Update ==========
+        function updateScore() {
+            document.getElementById('score-value').textContent = score;
+            const counter = document.getElementById('score-counter');
+            counter.style.transform = 'scale(1.2)';
+            setTimeout(() => counter.style.transform = 'scale(1)', 300);
+        }
+
+        // ========== Section Quiz Functions ==========
+        function checkAnswer(btn, isCorrect) {
+            const card = btn.closest('.question-card');
+            if (card.classList.contains('answered')) return;
+            card.classList.add('answered');
+
+            const feedback = card.querySelector('.feedback');
+            const allBtns = card.querySelectorAll('.option-btn');
+
+            allBtns.forEach(b => b.classList.add('disabled'));
+
+            if (isCorrect) {
+                btn.classList.add('selected-correct');
+                card.classList.add('correct');
+                feedback.textContent = '✅ إجابة صحيحة! أحسنت!';
+                feedback.className = 'feedback show correct';
+                score++;
+                updateScore();
+            } else {
+                btn.classList.add('selected-wrong');
+                card.classList.add('wrong');
+                // Show correct answer
+                allBtns.forEach(b => {
+                    if (b.onclick && b.onclick.toString().includes('true')) {
+                        b.classList.add('show-correct');
+                    }
+                });
+                feedback.textContent = '❌ إجابة خاطئة! الإجابة الصحيحة موضحة بالأخضر';
+                feedback.className = 'feedback show wrong';
+            }
+        }
+
+        function checkTF(btn, isCorrect) {
+            const card = btn.closest('.question-card');
+            if (card.classList.contains('answered')) return;
+            card.classList.add('answered');
+
+            const feedback = card.querySelector('.feedback');
+            const allBtns = card.querySelectorAll('.tf-btn');
+
+            allBtns.forEach(b => b.classList.add('disabled'));
+
+            if (isCorrect) {
+                btn.classList.add('selected-correct');
+                card.classList.add('correct');
+                feedback.textContent = '✅ إجابة صحيحة! أحسنت!';
+                feedback.className = 'feedback show correct';
+                score++;
+                updateScore();
+            } else {
+                btn.classList.add('selected-wrong');
+                card.classList.add('wrong');
+                allBtns.forEach(b => {
+                    if (b.onclick && b.onclick.toString().includes('true')) {
+                        b.classList.add('show-correct');
+                    }
+                });
+                feedback.textContent = '❌ إجابة خاطئة!';
+                feedback.className = 'feedback show wrong';
+            }
+        }
+
+        // ========== Final Exam Functions ==========
+        function checkFinal(btn, isCorrect) {
+            const card = btn.closest('.question-card');
+            if (card.classList.contains('answered')) return;
+            card.classList.add('answered');
+            finalAnswered++;
+
+            const feedback = card.querySelector('.feedback');
+            const allBtns = card.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.classList.add('disabled'));
+
+            if (isCorrect) {
+                btn.classList.add('selected-correct');
+                card.classList.add('correct');
+                feedback.textContent = '✅ إجابة صحيحة! أحسنت!';
+                feedback.className = 'feedback show correct';
+                finalScore++;
+                score++;
+                updateScore();
+            } else {
+                btn.classList.add('selected-wrong');
+                card.classList.add('wrong');
+                allBtns.forEach(b => {
+                    if (b.onclick && b.onclick.toString().includes('true')) {
+                        b.classList.add('show-correct');
+                    }
+                });
+                feedback.textContent = '❌ إجابة خاطئة! الإجابة الصحيحة موضحة بالأخضر';
+                feedback.className = 'feedback show wrong';
+            }
+
+            if (finalAnswered >= finalTotal) {
+                document.getElementById('show-result-btn').style.display = 'inline-block';
+            }
+        }
+
+        function checkFinalTF(btn, isCorrect) {
+            const card = btn.closest('.question-card');
+            if (card.classList.contains('answered')) return;
+            card.classList.add('answered');
+            finalAnswered++;
+
+            const feedback = card.querySelector('.feedback');
+            const allBtns = card.querySelectorAll('.tf-btn');
+            allBtns.forEach(b => b.classList.add('disabled'));
+
+            if (isCorrect) {
+                btn.classList.add('selected-correct');
+                card.classList.add('correct');
+                feedback.textContent = '✅ إجابة صحيحة! أحسنت!';
+                feedback.className = 'feedback show correct';
+                finalScore++;
+                score++;
+                updateScore();
+            } else {
+                btn.classList.add('selected-wrong');
+                card.classList.add('wrong');
+                allBtns.forEach(b => {
+                    if (b.onclick && b.onclick.toString().includes('true')) {
+                        b.classList.add('show-correct');
+                    }
+                });
+                feedback.textContent = '❌ إجابة خاطئة!';
+                feedback.className = 'feedback show wrong';
+            }
+
+            if (finalAnswered >= finalTotal) {
+                document.getElementById('show-result-btn').style.display = 'inline-block';
+            }
+        }
+
+        function showFinalResult() {
+            const overlay = document.getElementById('result-overlay');
+            const percentage = Math.round((finalScore / finalTotal) * 100);
+            const circumference = 2 * Math.PI * 68; // ~427
+
+            document.getElementById('result-percentage').textContent = percentage + '%';
+
+            let message = '';
+            let color = '';
+            if (percentage >= 90) {
+                message = '🏆 ممتاز! أداء رائع!';
+                color = '#10b981';
+            } else if (percentage >= 75) {
+                message = '🌟 جيد جدًا! استمر!';
+                color = '#3b82f6';
+            } else if (percentage >= 60) {
+                message = '👍 جيد! يمكنك التحسن!';
+                color = '#f59e0b';
+            } else {
+                message = '📖 يحتاج مراجعة! حاول مرة أخرى';
+                color = '#ef4444';
+            }
+
+            document.getElementById('result-message').textContent = message;
+            document.getElementById('result-detail').textContent = `أجبت ${finalScore} من ${finalTotal} إجابات صحيحة`;
+
+            const progressCircle = document.getElementById('result-progress');
+            progressCircle.style.stroke = color;
+
+            overlay.classList.add('show');
+
+            setTimeout(() => {
+                const offset = circumference - (percentage / 100) * circumference;
+                progressCircle.style.strokeDashoffset = offset;
+            }, 200);
+        }
+
+        function resetFinalExam() {
+            const overlay = document.getElementById('result-overlay');
+            overlay.classList.remove('show');
+
+            // Reset progress circle
+            document.getElementById('result-progress').style.strokeDashoffset = 440;
+
+            // Reset final score
+            score -= finalScore;
+            finalScore = 0;
+            finalAnswered = 0;
+            updateScore();
+
+            document.getElementById('show-result-btn').style.display = 'none';
+
+            // Reset final exam questions
+            const finalCards = document.querySelectorAll('[data-quiz="final"]');
+            finalCards.forEach(card => {
+                card.classList.remove('answered', 'correct', 'wrong');
+                card.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.classList.remove('selected-correct', 'selected-wrong', 'show-correct', 'disabled');
+                });
+                card.querySelectorAll('.tf-btn').forEach(btn => {
+                    btn.classList.remove('selected-correct', 'selected-wrong', 'show-correct', 'disabled');
+                });
+                const fb = card.querySelector('.feedback');
+                fb.classList.remove('show', 'correct', 'wrong');
+            });
+        }
+
+        // ========== Particles ==========
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                const isDark = body.classList.contains('dark-mode');
+                ctx.fillStyle = isDark
+                    ? `rgba(255, 255, 255, ${this.opacity})`
+                    : `rgba(0, 0, 0, ${this.opacity * 0.15})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(80, Math.floor(canvas.width * canvas.height / 15000));
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            animationId = requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        // Fix onclick correct answer detection
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            const onclickStr = btn.getAttribute('onclick');
+            if (onclickStr && onclickStr.includes('true')) {
+                btn.dataset.correct = 'true';
+            }
+        });
+
+        document.querySelectorAll('.tf-btn').forEach(btn => {
+            const onclickStr = btn.getAttribute('onclick');
+            if (onclickStr && onclickStr.includes('true')) {
+                btn.dataset.correct = 'true';
+            }
+        });
+
+        // Override show-correct logic to use data attribute
+        function markCorrectAnswers(card) {
+            card.querySelectorAll('.option-btn').forEach(b => {
+                if (b.dataset.correct === 'true') {
+                    b.classList.add('show-correct');
+                }
+            });
+            card.querySelectorAll('.tf-btn').forEach(b => {
+                if (b.dataset.correct === 'true') {
+                    b.classList.add('show-correct');
+                }
+            });
+        }
+
+        // Re-define check functions to use data attribute for correct identification
+        // Already handled above in the main functions using onclick.toString()
+        // Let's patch with a more reliable method:
+
+        // Redefine to use dataset
+        const origCheckAnswer = checkAnswer;
+        checkAnswer = function(btn, isCorrect) {
+            const card = btn.closest('.question-card');
+            if (card.classList.contains('answered')) return;
+            card.classList.add('answered');
+
+            const feedback = card.querySelector('.feedback');
+            const allBtns = card.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.classList.add('disabled'));
+
+            if (isCorrect) {
+                btn.classList.add('selected-correct');
+                card.classList.add('correct');
+                feedback.textContent = '✅ إجابة صحيحة! أحسنت!';
+                feedback.className = 'feedback show correct';
+                score++;
+                updateScore();
+            } else {
+                btn.classList.add('selected-wrong');
+                card.classList.add('wrong');
+                allBtns.forEach(b => {
+                    if (b.dataset.correct === 'true') b.classList.add('show-correct');
+                });
+                feedback.textContent = '❌ إجابة خاطئة! الإجابة الصحيحة موضحة بالأخضر';
+                feedback.className = 'feedback show wrong';
+            }
+        };
+
+        const origCheckTF = checkTF;
+        checkTF = function(btn, isCorrect) {
+            const card = btn.closest('.question-card');
+            if (card.classList.contains('answered')) return;
+            card.classList.add('answered');
+
+            const feedback = card.querySelector('.feedback');
+            const allBtns = card.querySelectorAll('.tf-btn');
+            allBtns.forEach(b => b.classList.add('disabled'));
+
+            if (isCorrect) {
+                btn.classList.add('selected-correct');
+                card.classList.add('correct');
+                feedback.textContent = '✅ إجابة صحيحة! أحسنت!';
+                feedback.className = 'feedback show correct';
+                score++;
+                updateScore();
+            } else {
+                btn.classList.add('selected-wrong');
+                card.classList.add('wrong');
+                allBtns.forEach(b => {
+                    if (b.dataset.correct === 'true') b.classList.add('show-correct');
+                });
+                feedback.textContent = '❌ إجابة خاطئة!';
+                feedback.className = 'feedback show wrong';
+            }
+        };
+
+        checkFinal = function(btn, isCorrect) {
+            const card = btn.closest('.question-card');
+            if (card.classList.contains('answered')) return;
+            card.classList.add('answered');
+            finalAnswered++;
+
+            const feedback = card.querySelector('.feedback');
+            const allBtns = card.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.classList.add('disabled'));
+
+            if (isCorrect) {
+                btn.classList.add('selected-correct');
+                card.classList.add('correct');
+                feedback.textContent = '✅ إجابة صحيحة! أحسنت!';
+                feedback.className = 'feedback show correct';
+                finalScore++;
+                score++;
+                updateScore();
+            } else {
+                btn.classList.add('selected-wrong');
+                card.classList.add('wrong');
+                allBtns.forEach(b => {
+                    if (b.dataset.correct === 'true') b.classList.add('show-correct');
+                });
+                feedback.textContent = '❌ إجابة خاطئة! الإجابة الصحيحة موضحة بالأخضر';
+                feedback.className = 'feedback show wrong';
+            }
+
+            if (finalAnswered >= finalTotal) {
+                document.getElementById('show-result-btn').style.display = 'inline-block';
+            }
+        };
+
+        checkFinalTF = function(btn, isCorrect) {
+            const card = btn.closest('.question-card');
+            if (card.classList.contains('answered')) return;
+            card.classList.add('answered');
+            finalAnswered++;
+
+            const feedback = card.querySelector('.feedback');
+            const allBtns = card.querySelectorAll('.tf-btn');
+            allBtns.forEach(b => b.classList.add('disabled'));
+
+            if (isCorrect) {
+                btn.classList.add('selected-correct');
+                card.classList.add('correct');
+                feedback.textContent = '✅ إجابة صحيحة! أحسنت!';
+                feedback.className = 'feedback show correct';
+                finalScore++;
+                score++;
+                updateScore();
+            } else {
+                btn.classList.add('selected-wrong');
+                card.classList.add('wrong');
+                allBtns.forEach(b => {
+                    if (b.dataset.correct === 'true') b.classList.add('show-correct');
+                });
+                feedback.textContent = '❌ إجابة خاطئة!';
+                feedback.className = 'feedback show wrong';
+            }
+
+            if (finalAnswered >= finalTotal) {
+                document.getElementById('show-result-btn').style.display = 'inline-block';
+            }
+        };
+    </script>
+</body>
+</html>
